@@ -1,0 +1,55 @@
+# ============================================================
+# PDF 产品宣传册生成器 - 配置文件
+# ============================================================
+
+# --- 输入输出路径 ---
+paths:
+  original_pdf: "input/original.pdf"       # 原始 PDF 路径
+  excel_file: "input/products.xlsx"        # 产品 Excel 文件路径
+  output_pdf: "output/catalog_output.pdf"  # 输出 PDF 路径
+  font_file: ""                            # 中文字体路径（留空则自动搜索系统字体）
+
+# --- 前导页设置 ---
+front_pages:
+  end_page: 9                              # 前导页结束页码（含），从第 end_page+1 页开始是产品页
+
+# --- 产品页布局 ---
+product_page:
+  columns: 4                               # 每行产品数
+  rows: 4                                  # 每页行数
+  page_width: 595.28                       # A4 宽度（点），一般不用改
+  page_height: 841.89                      # A4 高度（点），一般不用改
+
+  # 页面边距（点）
+  margin_left: 30
+  margin_right: 30
+  margin_top: 25
+  margin_bottom: 30
+
+  # 标题栏设置
+  header:
+    primary_bg_color: [0, 102, 204]        # 一级分类背景色 RGB
+    primary_font_size: 14                  # 一级分类字号
+    primary_height: 28                     # 一级分类栏高度
+    secondary_bg_color: [51, 51, 51]       # 三级分类背景色 RGB
+    secondary_font_size: 11               # 三级分类字号
+    secondary_height: 22                   # 三级分类栏高度
+    font_color: [255, 255, 255]            # 标题文字颜色（白色）
+
+  # 产品单元格设置
+  cell:
+    image_ratio: 0.60                      # 图片区域占单元格高度比例
+    padding: 4                             # 单元格内边距
+    name_font_size: 7                      # 商品名称字号
+    code_font_size: 6                      # 商品编码字号
+    name_color: [33, 33, 33]               # 名称文字颜色
+    code_color: [128, 128, 128]            # 编码文字颜色
+    border_color: [220, 220, 220]          # 边框颜色
+    border_width: 0.5                      # 边框线宽
+
+  # 图片下载设置
+  image_download:
+    cache_dir: "cache/images"              # 图片缓存目录
+    timeout: 15                            # 下载超时（秒）
+    placeholder_color: [240, 240, 240]     # 下载失败时占位色
+    max_retries: 2                         # 下载重试次数
